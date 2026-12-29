@@ -6,8 +6,9 @@ An independent, standalone full-stack AI Evaluation Intelligence platform built 
 
 ## Live Public Demonstration
 
-- **Public Demo URL:** *(Updated upon Render Free-tier deployment)*
-- **GitHub Repository:** `https://github.com/ndugg7/ai-evaluation-intelligence`
+- **Public Demo URL:** https://ai-evaluation-intelligence.onrender.com
+- **API Health Endpoint:** https://ai-evaluation-intelligence.onrender.com/api/health
+- **GitHub Repository:** https://github.com/ndugg7/ai-evaluation-intelligence
 
 ## Architecture Overview
 
