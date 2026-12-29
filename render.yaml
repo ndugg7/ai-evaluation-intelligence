@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-evaluation-intelligence
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: ANALYSIS_DATE
+        value: "2026-09-15"
+      - key: ENABLE_EXTERNAL_LLM
+        value: "false"

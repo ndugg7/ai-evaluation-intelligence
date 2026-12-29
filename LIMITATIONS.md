@@ -1,0 +1,13 @@
+# Known Technical & Methodological Limitations
+
+Honest evaluation requires stating clearly what a demonstration system proves and what it does **not** prove.
+
+1. **Synthetic Reference Labels (Not Real Human SMEs):** All 1,250 reference annotations, 300 dual-review pairs, 76 adjudications, and 500 gold-set memberships are programmatically generated using deterministic seed `20260915`. Real production AI quality programs require domain-expert payroll, tax, and benefits specialists conducting independent blind review and live adjudication.
+2. **Simulated Deterministic Agents:** The three assistants (`Payroll Support Assistant`, `Benefits and HR Assistant`, `Small Business Growth Assistant`) are deterministic simulations representing realistic failure modes and traces. They are not live generative AI models or Gusto production agents.
+3. **No Live External LLM in Default Mode:** Both automated scorers and the Evaluation Copilot (`structured_tool_engine`) execute locally without calling external generative APIs. Illustrative LLM-as-judge prompt templates (`SCR-10`) are documented for transparency and explicitly marked `template_only` (not executed).
+4. **Lexical/TF-IDF Hybrid Retrieval (Not Neural Embeddings):** Local hybrid retrieval combines BM25 Okapi and scikit-learn TF-IDF cosine similarity (`0.55 / 0.45`). It does not claim semantic neural embedding retrieval, which means paraphrased queries lacking shared n-grams may abstain rather than retrieve distantly worded passages.
+5. **Proposed Demonstration Thresholds:** Calibration targets (98% critical safety recall, 90% precision, 85% reference agreement, minimum $n \ge 30$) and release gate rules are proposed demonstration standards, not Gusto internal policies.
+6. **Causal Attribution Boundaries:** Trace co-occurrence and synthetic correlation highlight plausible root causes, but competing root-cause hypotheses are explicitly retained where evidence alone cannot establish definitive causality.
+7. **Sampling Stratification Caution:** Targeted monitoring streams (`risk_stratified`, `rare_intent_oversample`, `anomaly_triggered`) intentionally over-sample high-risk conversations and cannot be interpreted as population failure rates without inverse-probability weighting.
+8. **Out-of-Scope Legal & Statutory Advice:** Real-world payroll tax, benefits compliance, and employment-law questions are strictly outside the operational scope of this platform.
+9. **Read-Only Public Demo Persistence:** To protect public demo integrity, SQLite is mounted read-only (`mode=ro`) and visitor workbench judgments are session-isolated rather than persisted to the shared database.
